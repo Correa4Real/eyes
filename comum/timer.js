@@ -20,10 +20,10 @@ function tick() {
 	const text = [Math.floor(left / DAY), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60]
 		.map((part) => String(part).padStart(2, "0")).join(":");
 	if (text !== shown) {
-		shown = text;
+		shown = document.title = text;
 		clock.innerHTML = text.split(":").map((part) => `<b>${[...part].map((digit) => `<span>${digit}</span>`).join("")}</b>`).join("<i>:</i>");
 	}
-	if (left <= SEEN && !mark.firstChild) reveal();
+	if (left <= SEEN && !mark.querySelector("img")) reveal();
 	if (left > 0) setTimeout(tick, 1000 - Date.now() % 1000 + 5);
 	else setTimeout(() => location.reload(), WAIT);
 }
